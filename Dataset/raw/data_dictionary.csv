@@ -1,0 +1,72 @@
+﻿table_name,column_name,data_type,key_type,description
+customers,customer_id,INT,PK,Unique customer identifier
+customers,customer_name,VARCHAR,,Customer full name; contains a few whitespace issues
+customers,gender,VARCHAR,,Reported gender; contains controlled format inconsistencies
+customers,birth_date,DATE,,Customer date of birth; a few values are missing
+customers,city,VARCHAR,,Customer city; includes controlled spelling/case variants
+customers,province,VARCHAR,,Customer province
+customers,join_date,DATE,,Date customer joined NusaMart
+customers,customer_segment,VARCHAR,,"Initial business segment: VIP, Regular, or New"
+customers,email,VARCHAR,,Customer email; contains a few duplicate business keys
+customers,phone_number,VARCHAR,,Customer phone number; a few values are missing
+categories,category_id,INT,PK,Unique category identifier
+categories,category_name,VARCHAR,,Product category
+categories,department,VARCHAR,,Higher-level category grouping
+suppliers,supplier_id,INT,PK,Unique supplier identifier
+suppliers,supplier_name,VARCHAR,,Supplier company name
+suppliers,supplier_country,VARCHAR,,Supplier country
+suppliers,lead_time_days,INT,,Typical supplier lead time
+suppliers,supplier_rating,DECIMAL,,Supplier rating from 1 to 5; a few missing values
+products,product_id,INT,PK,Unique product identifier
+products,product_name,VARCHAR,,Product name
+products,category_id,INT,FK,References categories.category_id
+products,supplier_id,INT,FK,References suppliers.supplier_id
+products,cost_price,INT,,Unit acquisition cost in IDR
+products,list_price,INT,,Standard selling price in IDR
+products,launch_date,DATE,,Product launch date
+products,is_active,TINYINT,,"1 for active product, 0 for inactive"
+branches,branch_id,INT,PK,Unique branch identifier
+branches,branch_name,VARCHAR,,Branch or fulfillment hub
+branches,city,VARCHAR,,Branch city
+branches,province,VARCHAR,,Branch province
+branches,island,VARCHAR,,Major Indonesian island
+branches,opened_date,DATE,,Branch opening date
+employees,employee_id,INT,PK,Unique employee identifier
+employees,employee_name,VARCHAR,,Employee name
+employees,branch_id,INT,FK,References branches.branch_id
+employees,hire_date,DATE,,Employee hire date
+employees,job_title,VARCHAR,,Employee role; a few case inconsistencies
+employees,employment_status,VARCHAR,,Active or Inactive
+orders,order_id,INT,PK,Unique order identifier
+orders,customer_id,INT,FK,References customers.customer_id
+orders,employee_id,INT,FK,References employees.employee_id
+orders,branch_id,INT,FK,References branches.branch_id
+orders,order_date,DATE,,Date order was created
+orders,shipping_date,DATE,,Date order was shipped
+orders,delivered_date,DATE,,Date order was delivered
+orders,order_status,VARCHAR,,"Completed, Cancelled, Returned, or Pending; includes controlled variants"
+orders,sales_channel,VARCHAR,,"Website, Mobile App, Marketplace, or In-Store"
+orders,shipping_fee,INT,,Shipping fee in IDR
+orders,promo_code,VARCHAR,,Promotion code; contains blanks and controlled inconsistencies
+order_items,order_item_id,INT,PK,Unique order-line identifier
+order_items,order_id,INT,FK,References orders.order_id
+order_items,product_id,INT,FK,References products.product_id
+order_items,quantity,INT,,Units purchased; a few invalid values are included intentionally
+order_items,unit_price,INT,,Actual selling price per unit in IDR
+order_items,discount_pct,INT,,Line discount percentage
+order_items,recorded_line_total,INT,,Recorded line total; a few values do not match the calculation
+payments,payment_id,INT,PK,Unique payment-attempt identifier
+payments,order_id,INT,FK,References orders.order_id; some orders have multiple attempts
+payments,payment_date,DATE,,Payment-attempt date
+payments,payment_method,VARCHAR,,Payment method; includes controlled naming variants
+payments,payment_status,VARCHAR,,"Paid, Failed, Cancelled, Pending, or Refunded"
+payments,amount_paid,INT,,Payment amount in IDR; a few mismatches are included intentionally
+payments,installment_months,INT,,"Installment tenor, normally 1/3/6/12 months"
+payments,transaction_reference,VARCHAR,,External transaction reference; a few duplicates are included
+reviews,review_id,INT,PK,Unique review identifier
+reviews,order_id,INT,FK,References orders.order_id
+reviews,review_score,INT,,Overall score; expected range 1–5
+reviews,review_date,DATE,,Date review was submitted
+reviews,delivery_rating,INT,,Delivery rating from 1 to 5
+reviews,product_quality_rating,INT,,Product-quality rating from 1 to 5
+reviews,review_text,VARCHAR,,Optional customer comment

@@ -1,0 +1,11 @@
+﻿file_name,table_name,row_count,file_size_kb
+customers.csv,customers,500,56.25
+categories.csv,categories,8,0.26
+suppliers.csv,suppliers,20,0.87
+products.csv,products,150,9.52
+branches.csv,branches,10,0.67
+employees.csv,employees,24,1.35
+orders.csv,orders,2000,152.94
+order_items.csv,order_items,4200,142.68
+payments.csv,payments,2100,133.29
+reviews.csv,reviews,1000,64.39

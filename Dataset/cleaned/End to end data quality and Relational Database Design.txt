@@ -1,0 +1,67 @@
+Markdown
+# NusaMart E-Commerce: End-to-End Data Quality & Relational Database Design
+
+## 1. Project Overview
+This project demonstrates an end-to-end data pipeline for an e-commerce platform named **NusaMart**. It covers data cleaning and handling missing values using Python (Pandas), followed by designing and implementing a robust relational database schema in MySQL Workbench to ensure data integrity.
+
+The dataset consists of 10 tables:
+- **Master Data:** `branches`, `categories`, `suppliers`, `customers`, `employees`, `products`
+- **Transactional Data:** `orders`, `order_items`, `payments`, `reviews`
+
+---
+
+## 2. Phase 1: Data Cleaning (Python)
+Before database migration, raw datasets were inspected and cleaned using Python to ensure data readiness:
+- Handled missing values (`NaN`) and inconsistent formatting.
+- Removed duplicate rows.
+- Standardized data types (dates, text casing, and numbers).
+- Exported clean datasets as `_clean.csv` files.
+
+---
+
+## 3. Phase 2: Database Schema & Migration (MySQL)
+To optimize data migration and prevent constraint violations, tables were created first without foreign keys, allowing raw data to be populated smoothly.
+
+### Step 1: Create Tables (With Nullable Fields)
+Tables were defined with `NOT NULL` for critical identifiers and `NULL` for attributes with valid missing values from the Python cleaning phase (e.g., `supplier_rating`, `birth_date`, `shipping_date`).
+
+*(Insert your `CREATE TABLE` DDL scripts here)*
+
+### Step 2: Problem-Solving During Data Import
+During the MySQL Data Import Wizard process, explicit data type handling was required because the wizard automatically dropped columns containing Python's `NaN` strings.
+
+- **The VARCHAR Trick:** Column types like `DECIMAL` or `DATE` were temporarily altered to `VARCHAR(50)` to force the wizard to accept `NaN` values without error.
+- **Bypassing Safe Update (Error 1175):** Disabled `SQL_SAFE_UPDATES` to allow bulk data updates during data reconciliation.
+
+```sql
+-- Disable safe updates and prepare table structure
+SET SQL_SAFE_UPDATES = 0;
+ALTER TABLE suppliers MODIFY COLUMN supplier_rating VARCHAR(50) NULL;
+
+-- [Run Data Import Wizard Here]
+
+-- Data Reconciliation: Convert 'NaN' strings to actual SQL NULLs
+UPDATE suppliers SET supplier_rating = NULL WHERE supplier_rating = 'NaN' OR supplier_rating = '';
+
+-- Restore original data type and re-enable safe updates
+ALTER TABLE suppliers MODIFY COLUMN supplier_rating DECIMAL(3,2) NULL;
+SET SQL_SAFE_UPDATES = 1;
+4. Phase 3: Enforcing Data Integrity (Foreign Keys)
+Once all 10 tables were populated and row counts verified, relational constraints were applied via ALTER TABLE.
+
+Deferring Foreign Keys to the final step provided two major benefits:
+
+Resolved the "Chicken and Egg" Problem: Prevented order locking issues during import.
+
+Faster Performance: Significantly boosted data ingestion speed.
+
+(Insert your ALTER TABLE ADD CONSTRAINT scripts here)
+
+5. Key Takeaways & Results
+100% Clean Data: Successfully migrated data without duplicates or orphan records.
+
+True Nulls: Converted unstructured string garbage (NaN) into systematic SQL NULL values.
+
+Relational Integrity: Implemented a production-ready database schema with structured constraints.
+
+Analysis Ready: The database is now fully optimized for complex SQL queries, analytical reporting, and BI dashboarding.

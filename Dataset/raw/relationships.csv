@@ -1,0 +1,11 @@
+﻿parent_table,parent_key,child_table,child_key,relationship
+categories,category_id,products,category_id,one-to-many
+suppliers,supplier_id,products,supplier_id,one-to-many
+branches,branch_id,employees,branch_id,one-to-many
+customers,customer_id,orders,customer_id,one-to-many
+employees,employee_id,orders,employee_id,one-to-many
+branches,branch_id,orders,branch_id,one-to-many
+orders,order_id,order_items,order_id,one-to-many
+products,product_id,order_items,product_id,one-to-many
+orders,order_id,payments,order_id,one-to-many
+orders,order_id,reviews,order_id,one-to-zero/one

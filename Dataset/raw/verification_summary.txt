@@ -1,0 +1,22 @@
+NusaMart dataset verification passed.
+
+Core tables: 10
+Core rows: 10,012
+Date range: 2024-01-01 to 2025-12-31
+Orders: 2,000
+Order items: 4,200
+Payment attempts: 2,100
+Reviews: 1,000
+
+Order status distribution:
+{'completed': 1669, 'returned': 101, 'complete': 10, 'pending': 93, 'cancelled': 125, 'return': 1, 'canceled': 1}
+
+Sales channel distribution:
+{'Mobile App': 733, 'Website': 561, 'Marketplace': 476, 'In-Store': 230}
+
+Payment status distribution:
+{'Paid': 1679, 'Refunded': 102, 'Pending': 93, 'Failed': 164, 'Cancelled': 62}
+
+PK uniqueness: passed
+FK integrity: passed
+Target row counts: passed

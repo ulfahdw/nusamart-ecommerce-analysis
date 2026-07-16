@@ -1,0 +1,11 @@
+branch_id,branch_name,city,province,island,opened_date
+1,Jakarta Central Hub,Jakarta,DKI Jakarta,Java,2018-07-27
+2,Bandung Lifestyle Store,Bandung,West Java,Java,2019-11-18
+3,Surabaya East Hub,Surabaya,East Java,Java,2018-08-22
+4,Yogyakarta City Store,Yogyakarta,DI Yogyakarta,Java,2019-02-09
+5,Semarang North Hub,Semarang,Central Java,Java,2022-03-17
+6,Medan Sumatra Store,Medan,North Sumatra,Sumatra,2021-01-19
+7,Palembang Trade Hub,Palembang,South Sumatra,Sumatra,2019-06-23
+8,Makassar Sulawesi Store,Makassar,South Sulawesi,Sulawesi,2021-05-21
+9,Denpasar Bali Store,Denpasar,Bali,Bali,2021-08-02
+10,Balikpapan Borneo Hub,Balikpapan,East Kalimantan,Kalimantan,2019-12-07
